@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Library Management System (SE302)</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo">📚</div>
+      <div>
+        <div class="title">Library Management System</div>
+        <div class="subtitle">SE302 – Single Course Project (Demo)</div>
+      </div>
+    </div>
+
+    <div class="userbox" id="userBox">
+      <span class="chip" id="roleChip">Guest</span>
+      <span class="chip" id="nameChip">Not signed in</span>
+      <button class="btn" id="logoutBtn" hidden>Logout</button>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- AUTH -->
+    <section class="card" id="authCard">
+      <h2>Authentication</h2>
+      <div class="grid2">
+        <div>
+          <h3>Register</h3>
+          <label>Name</label>
+          <input id="regName" placeholder="Seif" />
+          <label>Email</label>
+          <input id="regEmail" placeholder="seif@example.com" />
+          <label>Password</label>
+          <input id="regPass" type="password" placeholder="••••••••" />
+          <label>Role</label>
+          <select id="regRole">
+            <option value="member">Member</option>
+            <option value="librarian">Librarian/Admin</option>
+          </select>
+          <button class="btn primary" id="registerBtn">Create account</button>
+          <p class="hint">Data stored locally in your browser (localStorage) for demo.</p>
+        </div>
+
+        <div>
+          <h3>Login</h3>
+          <label>Email</label>
+          <input id="loginEmail" placeholder="seif@example.com" />
+          <label>Password</label>
+          <input id="loginPass" type="password" placeholder="••••••••" />
+          <button class="btn primary" id="loginBtn">Login</button>
+
+          <div class="demoUsers">
+            <h4>Quick Demo Accounts</h4>
+            <ul>
+              <li><b>Member</b>: member@demo.com / 1234</li>
+              <li><b>Librarian</b>: admin@demo.com / 1234</li>
+            </ul>
+            <button class="btn" id="seedBtn">Load demo data</button>
+          </div>
+        </div>
+      </div>
+      <div class="msg" id="authMsg"></div>
+    </section>
+
+    <!-- SEARCH / BOOKS -->
+    <section class="card" id="booksCard" hidden>
+      <div class="row">
+        <h2>Search & Books</h2>
+        <div class="row right">
+          <input id="searchInput" placeholder="Search by Title / Author / ISBN" />
+          <button class="btn" id="searchBtn">Search</button>
+          <button class="btn" id="clearSearchBtn">Clear</button>
+        </div>
+      </div>
+
+      <div class="tableWrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Title</th><th>Author</th><th>ISBN</th><th>Status</th><th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="booksTbody"></tbody>
+        </table>
+      </div>
+
+      <div class="msg" id="booksMsg"></div>
+    </section>
+
+    <!-- MEMBER -->
+    <section class="card" id="memberCard" hidden>
+      <h2>My Borrowed Books</h2>
+      <div class="tableWrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Title</th><th>ISBN</th><th>Borrowed On</th><th>Due Date</th><th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="borrowedTbody"></tbody>
+        </table>
+      </div>
+      <div class="msg" id="memberMsg"></div>
+    </section>
+
+    <!-- LIBRARIAN -->
+    <section class="card" id="adminCard" hidden>
+      <h2>Librarian/Admin – Manage Books</h2>
+
+      <div class="grid3">
+        <div>
+          <h3>Add Book</h3>
+          <label>Title</label>
+          <input id="addTitle" placeholder="Clean Code" />
+          <label>Author</label>
+          <input id="addAuthor" placeholder="Robert C. Martin" />
+          <label>ISBN</label>
+          <input id="addIsbn" placeholder="9780132350884" />
+          <button class="btn primary" id="addBookBtn">Add</button>
+        </div>
+
+        <div>
+          <h3>Update Book (by ISBN)</h3>
+          <label>ISBN</label>
+          <input id="updIsbn" placeholder="ISBN to update" />
+          <label>New Title</label>
+          <input id="updTitle" placeholder="(optional)" />
+          <label>New Author</label>
+          <input id="updAuthor" placeholder="(optional)" />
+          <button class="btn primary" id="updateBookBtn">Update</button>
+        </div>
+
+        <div>
+          <h3>Remove Book (by ISBN)</h3>
+          <label>ISBN</label>
+          <input id="delIsbn" placeholder="ISBN to remove" />
+          <button class="btn danger" id="deleteBookBtn">Remove</button>
+        </div>
+      </div>
+
+      <div class="msg" id="adminMsg"></div>
+    </section>
+
+    <footer class="footer">
+      <small>Demo app for SE302. No backend – data saved locally for presentation.</small>
+    </footer>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
